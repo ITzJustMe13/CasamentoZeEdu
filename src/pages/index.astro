@@ -1,0 +1,330 @@
+---
+// src/pages/index.astro
+import '../styles/global.css';
+import vistaImage from '../assets/vista4.png';
+import casalImage from '../assets/casal.png';
+---
+
+<html lang="pt" class="scroll-smooth">
+    <head>
+        <meta charset="utf-8" />
+        <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+        <meta name="viewport" content="width=device-width" />
+        <meta name="generator" content={Astro.generator} />
+        <title>Casamento de José & Eduardo</title>
+        <meta name="description" content="Confirma a tua presença no nosso casamento.">
+
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.cdnfonts.com/css/bailenson" rel="stylesheet">
+        <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+        
+        <style>
+            /* --- CSS GERAL --- */
+            .animate-on-scroll { opacity: 0; transition: all 1s cubic-bezier(0.16, 1, 0.3, 1); }
+            .slide-up { transform: translateY(50px); }
+            .slide-left { transform: translateX(-50px); }
+            .is-visible { opacity: 1; transform: translate(0, 0); }
+
+            /* Efeitos SVG e Animações */
+            .curtain-reveal { position: relative; overflow: hidden; }
+            .curtain-reveal::after {
+                content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+                background-color: #C5A065; transform: translateX(0);
+                transition: transform 1.2s cubic-bezier(0.77, 0, 0.175, 1); z-index: 20;
+            }
+            .curtain-reveal.is-visible::after { transform: translateX(100%); }
+
+            .glass { transition: all 1.2s cubic-bezier(0.34, 1.56, 0.64, 1); opacity: 0; }
+            .glass-left { transform: translateX(-40px) rotate(-10deg); }
+            .glass-right { transform: translateX(40px) rotate(10deg); }
+            .toast-container.is-visible .glass { opacity: 1; }
+            .toast-container.is-visible .glass-left { transform: translateX(8px) rotate(8deg); }
+            .toast-container.is-visible .glass-right { transform: translateX(-8px) rotate(-8deg); }
+            
+            .clink-spark { opacity: 0; transform: scale(0); }
+            .toast-container.is-visible .clink-spark { animation: spark 0.4s ease-out forwards; animation-delay: 0.8s; }
+            @keyframes spark {
+                0% { opacity: 0; transform: scale(0) translateY(0); }
+                50% { opacity: 1; transform: scale(1.5); }
+                100% { opacity: 0; transform: scale(0) translateY(-20px); }
+            }
+
+            .text-draw {
+                font-family: 'Bailenson', sans-serif;
+                stroke-dasharray: 1000; 
+                stroke-dashoffset: 1000; 
+                fill-opacity: 0; 
+            }
+
+            .delay-100 { transition-delay: 100ms; }
+            .delay-200 { transition-delay: 200ms; }
+            .delay-300 { transition-delay: 300ms; }
+        </style>
+    </head>
+    
+    <body class="font-body text-wedding-green antialiased bg-wedding-cream min-h-screen overflow-x-hidden">
+
+        <main class="w-full">
+            
+            <header class="relative h-screen flex items-center justify-center overflow-hidden bg-wedding-green"> <div class="absolute inset-0 bg-cover bg-center bg-no-repeat animate-cinematic-zoom z-0"
+                     style={`background-image: url('${vistaImage.src}');`}>
+                    <div class="absolute inset-0 bg-wedding-green/50 mix-blend-multiply"></div>
+                    <div class="absolute inset-0 bg-black/40"></div> 
+                </div>
+
+                <div class="absolute bottom-0 left-0 w-full h-64 bg-gradient-to-b from-transparent via-wedding-green/80 to-wedding-green z-10"></div>
+
+                <div class="absolute inset-0 bg-black z-20 animate-room-reveal pointer-events-none"></div>
+
+                <div class="absolute inset-0 z-10 overflow-hidden pointer-events-none">
+                    <div class="absolute w-1 h-1 bg-wedding-shiny-gold rounded-full top-[100%] left-[20%] animate-float-particle" style="animation-duration: 7s;"></div>
+                    <div class="absolute w-1 h-1 bg-wedding-shiny-gold rounded-full top-[100%] left-[50%] animate-float-particle" style="animation-duration: 11s; animation-delay: 1s;"></div>
+                    <div class="absolute w-2 h-2 bg-wedding-shiny-gold rounded-full top-[100%] left-[80%] animate-float-particle" style="animation-duration: 9s; animation-delay: 2s; opacity: 0.6"></div>
+                </div>
+                
+                <div class="relative z-30 text-center text-white px-4 flex flex-col items-center w-full max-w-5xl mx-auto pb-20"> <div class="w-full py-8 mb-4 relative flex justify-center items-center h-[200px] md:h-[300px]">
+                        <svg class="w-full h-full overflow-visible" viewBox="0 0 800 200">
+                            <defs>
+                                <linearGradient id="gold-gradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                                    <stop offset="0%" style="stop-color:#bf953f;stop-opacity:1" />
+                                    <stop offset="25%" style="stop-color:#fcf6ba;stop-opacity:1" />
+                                    <stop offset="50%" style="stop-color:#b38728;stop-opacity:1" />
+                                    <stop offset="75%" style="stop-color:#fbf5b7;stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:#aa771c;stop-opacity:1" />
+                                </linearGradient>
+                                <filter id="glow">
+                                    <feGaussianBlur stdDeviation="2.5" result="coloredBlur"/>
+                                    <feMerge>
+                                        <feMergeNode in="coloredBlur"/>
+                                        <feMergeNode in="SourceGraphic"/>
+                                    </feMerge>
+                                </filter>
+                            </defs>
+                            <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" 
+                                  class="text-draw text-8xl md:text-8xl animate-draw-stroke animate-fill-color"
+                                  style="font-size: 140px; stroke: #fcf6ba; stroke-width: 1.5px; fill: url(#gold-gradient); filter: url(#glow);">
+                                José 
+                                <tspan dx="10" dy="5" style=" font-style: italic; font-size: 90px;">&</tspan>
+                                <tspan dx="10" dy="-5">Eduardo</tspan>
+                            </text>
+                        </svg>
+                    </div>
+                    
+                    <div class="animate-on-scroll" style="animation-delay: 5.5s; opacity: 0; animation-fill-mode: forwards;">
+                        <p class="text-lg md:text-xl font-medium tracking-[0.5em] uppercase text-wedding-cream drop-shadow-md font-body mb-12">
+                            14 . Setembro . 2026
+                        </p>
+                        
+                    </div>
+                </div>
+
+                <div class="absolute bottom-8 animate-bounce text-wedding-cream/60 z-30">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1" stroke="currentColor" class="w-10 h-10">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="m19.5 8.25-7.5 7.5-7.5-7.5" />
+                    </svg>
+                </div>
+            </header>
+
+            <section class="py-32 px-6 bg-wedding-green text-center text-wedding-cream relative -mt-2"> 
+                <div class="max-w-3xl mx-auto relative z-10">
+                    <div class="flex justify-center items-end h-32 mb-6 animate-on-scroll toast-container">
+                        <svg class="glass glass-left w-12 h-24 text-wedding-shiny-gold fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 48">
+                            <path d="M12 28v14M8 42h8" stroke-linecap="round"/>
+                            <path d="M7 6v14a5 5 0 0 0 10 0V6" />
+                            <path d="M8 12h8" stroke-width="0.5" opacity="0.5"/>
+                        </svg>
+                        <div class="clink-spark absolute mb-20 text-wedding-shiny-gold">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 0L14 10L24 12L14 14L12 24L10 14L0 12L10 10L12 0Z" />
+                            </svg>
+                        </div>
+                        <svg class="glass glass-right w-12 h-24 text-wedding-shiny-gold fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 48">
+                            <path d="M12 28v14M8 42h8" stroke-linecap="round"/>
+                            <path d="M7 6v14a5 5 0 0 0 10 0V6" />
+                            <path d="M8 12h8" stroke-width="0.5" opacity="0.5"/>
+                        </svg>
+                    </div>
+
+                    <h2 class="animate-on-scroll slide-up delay-100 font-heading text-6xl md:text-8xl text-wedding-shiny-gold mb-10 drop-shadow-glow leading-normal py-4">
+                        Estás pronto?
+                    </h2>
+                    <p class="animate-on-scroll slide-up delay-200 text-xl md:text-2xl font-light leading-relaxed mb-16 opacity-90">
+                        Junta-te a nós para celebrar na <span class="text-wedding-shiny-gold font-medium">Quinta Redolho de Cima</span>.
+                    </p>
+                    <div class="animate-on-scroll slide-up delay-200">
+                        <a href="https://docs.google.com/forms/d/e/1FAIpQLSccvmv-bDChqOjjH66XytxIpsyLn_iZOENyadctLPLkfqW_1Q/viewform?usp=dialog" target="_blank" class="inline-block bg-wedding-terracotta text-white hover:bg-wedding-shiny-gold hover:text-wedding-green font-bold py-4 px-12 uppercase tracking-[0.25em] transition-all duration-300 shadow-xl hover:shadow-2xl hover:-translate-y-1">
+                            Confirmar Presença
+                        </a>
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-2 w-full bg-gradient-to-r from-wedding-green via-wedding-gold to-wedding-green"></div>
+
+            <section class="py-24 px-6 bg-wedding-cream relative">
+                <div class="max-w-6xl mx-auto grid md:grid-cols-2 gap-16 items-center">
+                    
+                    <div class="relative animate-on-scroll slide-left group">
+                        <div class="absolute inset-0 border-2 border-wedding-gold transform translate-x-4 translate-y-4 group-hover:translate-x-2 group-hover:translate-y-2 transition-transform duration-500"></div>
+                        <div class="relative z-10 overflow-hidden shadow-2xl">
+                             <img src={casalImage.src} 
+                                 alt="Casal" class="w-full h-auto duration-700">
+                        </div>
+                    </div>
+
+                    <div class="text-center md:text-left animate-on-scroll slide-up">
+                        <h3 class="font-heading text-6xl text-wedding-gold mb-6 bg-metallic-gold bg-clip-text inline-block">A Nossa História</h3>
+                        <p class="text-wedding-terracotta font-bold uppercase tracking-widest text-xs mb-8">Como tudo começou</p>
+                        <p class="text-wedding-green/80 text-lg leading-loose mb-6 font-light">
+                            <span class="text-5xl float-left mr-3 mt-[-10px] font-heading text-wedding-gold">T</span>
+                            udo começou com um olhar, um sorriso e uma conversa que durou a noite inteira. Desde então, temos percorrido o mundo, rido das pequenas coisas e construído uma vida cheia de amor e aventura.
+                        </p>
+                        <p class="text-wedding-green/80 text-lg leading-loose font-light">
+                            Este dia marca o início do nosso maior capítulo. E não seria o mesmo sem as pessoas que mais amamos ao nosso lado.
+                        </p>
+                        
+                        <div class="mt-8 text-right">
+                            <span class="font-heading text-3xl text-wedding-terracotta">José & Eduardo</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-2 w-full bg-gradient-to-r from-wedding-cream via-wedding-gold to-wedding-cream"></div>
+
+            <section class="py-24 px-6 bg-wedding-green text-wedding-cream relative">
+                <div class="max-w-4xl mx-auto text-center">
+                    <h2 class="font-heading text-6xl md:text-7xl text-wedding-shiny-gold mb-16 animate-on-scroll slide-up">O Programa</h2>
+                    
+                    <div class="relative">
+                        <div class="absolute left-1/2 transform -translate-x-1/2 h-full w-px bg-gradient-to-b from-transparent via-wedding-gold to-transparent"></div>
+
+                        <div class="space-y-20">
+                            <div class="relative z-10 animate-on-scroll slide-up delay-100">
+                                <div class="w-16 h-16 mx-auto bg-wedding-green border-2 border-wedding-gold rounded-full flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(197,160,101,0.3)]">
+                                    <svg class="w-8 h-8 text-wedding-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 6v6m0 0v6m0-6h6m-6 0H6" /> </svg>
+                                </div>
+                                <h3 class="font-heading text-3xl text-wedding-gold">Chegada</h3>
+                                <p class="font-body text-sm uppercase tracking-widest mt-1">13:00</p>
+                            </div>
+
+                            <div class="relative z-10 animate-on-scroll slide-up delay-200">
+                                <div class="w-16 h-16 mx-auto bg-wedding-green border-2 border-wedding-gold rounded-full flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(197,160,101,0.3)]">
+                                    <svg class="w-8 h-8 text-wedding-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                    </svg>
+                                </div>
+                                <h3 class="font-heading text-3xl text-wedding-gold">Cerimónia</h3>
+                                <p class="font-body text-sm uppercase tracking-widest mt-1">13:30</p>
+                            </div>
+
+                            <div class="relative z-10 animate-on-scroll slide-up delay-300">
+                                <div class="w-16 h-16 mx-auto bg-wedding-green border-2 border-wedding-gold rounded-full flex items-center justify-center mb-4 shadow-[0_0_15px_rgba(197,160,101,0.3)]">
+                                    <svg class="w-8 h-8 text-wedding-gold" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M21 15.546c-.523 0-1.046.151-1.5.454a2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.704 2.704 0 00-3 0 2.704 2.704 0 01-3 0 2.701 2.701 0 00-1.5-.454M9 6v2m3-2v2m3-2v2M9 3h.01M12 3h.01M15 3h.01M21 21v-7a2 2 0 00-2-2H5a2 2 0 00-2 2v7h18zm-3-9v-2a2 2 0 00-2-2H8a2 2 0 00-2 2v2h12z" />
+                                    </svg>
+                                </div>
+                                <h3 class="font-heading text-3xl text-wedding-gold">Copo d'Água</h3>
+                                <p class="font-body text-sm uppercase tracking-widest mt-1">19:00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <div class="h-2 w-full bg-gradient-to-r from-wedding-green via-wedding-gold to-wedding-green"></div>
+
+            <section class="py-32 px-6 relative bg-wedding-cream">
+                <div class="max-w-7xl mx-auto"> 
+                    
+                    <div class="mb-24 text-center animate-on-scroll slide-up">
+                        <span class="block text-wedding-terracotta text-xs font-bold tracking-[0.4em] uppercase mb-4">Informação Útil</span>
+                        <h2 class="font-heading text-7xl md:text-8xl text-wedding-green py-4 bg-metallic-gold bg-clip-text text-transparent">
+                            Os Detalhes
+                        </h2>
+                        <div class="w-24 h-1 bg-wedding-gold mx-auto mt-4"></div>
+                    </div>
+                    
+                    <div class="grid md:grid-cols-2 gap-16 items-center">
+                        <div class="space-y-16 text-center md:text-right animate-on-scroll slide-left">
+                            <div class="group cursor-default">
+                                <h3 class="text-5xl text-wedding-terracotta font-heading mb-3 group-hover:scale-105 transition-transform origin-right duration-500">Localização</h3>
+                                <p class="text-2xl text-wedding-green font-body font-light mb-1">Quinta Redolho de Cima</p>
+                                <p class="font-body text-xs uppercase tracking-[0.2em] text-wedding-green/60">Lousada, Portugal</p>
+                            </div>
+
+                            <div class="group cursor-default">
+                                <h3 class="text-5xl text-wedding-terracotta font-heading mb-3 group-hover:scale-105 transition-transform origin-right duration-500">Dress Code</h3>
+                                <p class="text-2xl text-wedding-green mb-2 font-body font-light">Formal / Cocktail</p>
+                                <p class="font-body text-xs italic text-wedding-green/60">"Dress to impress"</p>
+                            </div>
+                        </div>
+
+                        <div class="relative h-[500px] w-full animate-on-scroll curtain-reveal shadow-2xl border-4 border-wedding-gold/20 p-2 bg-white">
+                            <iframe 
+                                width="100%" height="100%" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" title="Mapa"
+                                class="w-full h-full filter sepia-[0.3] contrast-125 opacity-90 hover:opacity-100 transition-opacity duration-500"
+                                src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d12007.678434240038!2d-8.2587785!3d41.2678688!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd24f3e660421869%3A0x6b77247590868778!2sQuinta%20Redolho%20de%20Cima!5e0!3m2!1spt-PT!2spt!4v1709664000000!5m2!1spt-PT!2spt">
+                            </iframe>
+                            
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="py-20 px-6 bg-wedding-cream border-t border-wedding-gold/20">
+                <div class="max-w-5xl mx-auto text-center animate-on-scroll slide-up">
+                     <h3 class="text-4xl text-wedding-terracotta font-heading mb-12">Onde Ficar</h3>
+                     <div class="grid md:grid-cols-3 gap-8">
+                         <div class="bg-white p-8 border border-wedding-gold/30 hover:border-wedding-gold transition-colors shadow-lg group">
+                             <h4 class="font-heading text-2xl text-wedding-green mb-2">Lousada Country Hotel</h4>
+                             <p class="text-sm text-gray-500 mb-4">4 Estrelas • 5km</p>
+                             <a href="#" class="text-xs uppercase tracking-widest text-wedding-terracotta group-hover:text-wedding-green border-b border-wedding-terracotta">Ver Site</a>
+                         </div>
+                         <div class="bg-white p-8 border border-wedding-gold/30 hover:border-wedding-gold transition-colors shadow-lg group">
+                             <h4 class="font-heading text-2xl text-wedding-green mb-2">Penafiel Park Hotel</h4>
+                             <p class="text-sm text-gray-500 mb-4">4 Estrelas • 10km</p>
+                             <a href="#" class="text-xs uppercase tracking-widest text-wedding-terracotta group-hover:text-wedding-green border-b border-wedding-terracotta">Ver Site</a>
+                         </div>
+                         <div class="bg-white p-8 border border-wedding-gold/30 hover:border-wedding-gold transition-colors shadow-lg group">
+                             <h4 class="font-heading text-2xl text-wedding-green mb-2">Airbnb</h4>
+                             <p class="text-sm text-gray-500 mb-4">Várias Opções</p>
+                             <a href="#" class="text-xs uppercase tracking-widest text-wedding-terracotta group-hover:text-wedding-green border-b border-wedding-terracotta">Pesquisar</a>
+                         </div>
+                     </div>
+                </div>
+            </section>
+
+        </main>
+
+        <footer class="py-16 bg-wedding-green text-center border-t border-wedding-shiny-gold/20 relative overflow-hidden">
+             <div class="absolute top-0 left-1/2 transform -translate-x-1/2 w-32 h-32 bg-wedding-gold/10 rounded-full blur-2xl"></div>
+             
+            <h2 class="font-heading text-5xl text-wedding-shiny-gold mb-6 py-2 relative z-10">José & Eduardo</h2>
+            <div class="flex justify-center gap-8 text-wedding-cream/60 text-[10px] uppercase tracking-widest font-body relative z-10">
+                <span>Lousada, Portugal</span>
+                <span>•</span>
+                <span>2026</span>
+            </div>
+        </footer>
+
+        <script>
+            const observerOptions = { root: null, rootMargin: '0px', threshold: 0.15 };
+            const observer = new IntersectionObserver((entries, observer) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        if (entry.target instanceof HTMLElement && entry.target.innerHTML.includes('14 . Setembro')) {
+                           entry.target.style.opacity = '1';
+                           entry.target.classList.add('slide-up'); 
+                        }
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, observerOptions);
+            document.querySelectorAll('.animate-on-scroll').forEach((el) => { observer.observe(el); });
+        </script>
+    </body>
+</html>

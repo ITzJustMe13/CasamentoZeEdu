@@ -1,0 +1,10 @@
+/* src/styles/global.css */
+
+/* Importar as fontes aqui em vez de no HTML */
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Montserrat:wght@300;400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Podes adicionar CSS customizado aqui se precisares */
